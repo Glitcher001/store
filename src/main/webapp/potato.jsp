@@ -12,5 +12,9 @@
     <input type="submit" value="Kup ziemniaka">
 </form>
 
+<form action="${pageContext.request.contextPath}/index.jsp" method="get">
+    <input type="submit" value="Rozmyśliłem się">
+</form>
+
 </body>
 </html>
