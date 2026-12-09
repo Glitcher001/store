@@ -32,6 +32,9 @@ public class AddToBasketServlet extends HttpServlet {
 
         try {
             basketService.buyItem(item, quantity);
+        } catch (ArithmeticException e) {
+            response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Łączna ilość produktu jest zbyt duża.");
+            return;
         } catch (Exception e) {
             throw new ServletException("Error processing request", e);
         }

@@ -16,14 +16,26 @@ public class BasketService {
         try {
             em.getTransaction().begin();
 
-            Basket basket = new Basket();
-            basket.setItem(item);
-            basket.setQuantity(quantity);
-            em.persist(basket);
+            List<Basket> matches = em.createQuery("SELECT b FROM Basket b WHERE b.item = :item", Basket.class)
+                    .setParameter("item", item)
+                    .setMaxResults(1)
+                    .getResultList();
+
+            if (matches.isEmpty()) {
+                Basket basket = new Basket();
+                basket.setItem(item);
+                basket.setQuantity(quantity);
+                em.persist(basket);
+            } else {
+                Basket basket = matches.get(0);
+                basket.setQuantity(Math.addExact(basket.getQuantity(), quantity));
+            }
 
             em.getTransaction().commit();
         } catch (Exception e) {
-            em.getTransaction().rollback();
+            if (em.getTransaction().isActive()) {
+                em.getTransaction().rollback();
+            }
             throw e;
         } finally {
             em.close();
