@@ -40,6 +40,10 @@ public class BasketServlet extends HttpServlet {
             out.println("<p>Koszyk jest pusty.</p>");
         }
 
+        out.println("<form action='" + request.getContextPath() + "/clear-basket' method='post'>");
+        out.println("<input type='submit' value='Wyczyść koszyk'>");
+        out.println("</form>");
+
         out.println("<br><br>");
         out.println("<form action='" + request.getContextPath() + "/index.jsp' method='get'>");
         out.println("<input type='submit' value='Powrót do strony głównej'>");
